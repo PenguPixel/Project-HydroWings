@@ -395,11 +395,12 @@ public class GameUIController : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
-        
+        #if UNITY_EDITOR
         if (UnityEditor.EditorApplication.isPlaying)
         {
             UnityEditor.EditorApplication.isPlaying = false;
         }
+        #endif
     }
 
     public void TriggerLose()
